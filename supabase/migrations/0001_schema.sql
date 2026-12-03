@@ -28,7 +28,10 @@ create trigger on_auth_user_created after insert on auth.users
 create or replace function public.protect_role()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  if new.role is distinct from old.role and not public.is_admin() then
+  -- auth.uid() nulo = alteração feita pelo painel do Supabase (SQL Editor)
+  if new.role is distinct from old.role
+     and auth.uid() is not null
+     and not public.is_admin() then
     new.role := old.role;
   end if;
   return new;
