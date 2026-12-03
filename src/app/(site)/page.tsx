@@ -104,7 +104,7 @@ export default async function Home() {
         <h2 className="text-2xl font-bold sm:text-3xl">Como funciona</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
           {[
-            ["1", "Crie sua conta", "Cadastro gratuito com e-mail e senha."],
+            ["1", "Crie sua conta", "Um clique com sua conta Google."],
             ["2", "Assista às aulas", "No seu ritmo, acompanhando o seu progresso."],
             ["3", "Tire suas dúvidas", "Pergunte em cada aula e receba respostas."],
           ].map(([n, t, d]) => (

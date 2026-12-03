@@ -23,7 +23,7 @@ npm run dev
 
 ## Tornar alguém admin
 
-Pelo painel (Admin → Alunos → "tornar admin") ou no SQL Editor do Supabase:
+Pelo painel (Admin → Alunos → "tornar admin") ou no SQL Editor do Supabase. O login é só com Google.
 
 ```sql
 update public.profiles set role = 'admin' where email = 'seu@email.com';
