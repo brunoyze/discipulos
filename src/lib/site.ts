@@ -13,6 +13,6 @@ export const site = {
     photo: "/fotos/joao-tania.jpg", // foto do João e da Tânia hoje
   },
   photos: {
-    departure: "", // foto do embarque, há vinte anos — ex.: "/fotos/embarque.jpg"
+    departure: "/fotos/embarque-2005.jpg", // embarque, há vinte anos
   },
 };
