@@ -96,8 +96,8 @@ export default async function Page({ params }: PageProps<"/admin/cursos/[id]">) 
                   <details>
                     <summary className="flex cursor-pointer list-none items-center gap-3 p-3">
                       <Arrows table="lessons" id={l.id} first={li === 0} last={li === m.lessons.length - 1} />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
                       {l.youtube_id ? (
+                        // eslint-disable-next-line @next/next/no-img-element
                         <img src={youtubeThumb(l.youtube_id)} alt="" className="h-10 w-16 rounded object-cover" />
                       ) : (
                         <span className="grid h-10 w-16 place-items-center rounded border border-dashed border-line text-[10px] text-muted">sem vídeo</span>
