@@ -6,6 +6,7 @@ import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { extractYoutubeId } from "@/lib/youtube";
 import { slugify } from "@/lib/format";
+import { isLocale } from "@/lib/i18n/config";
 
 async function adminClient() {
   await requireAdmin();
@@ -46,6 +47,7 @@ export async function updateCourse(id: string, formData: FormData) {
       title: str(formData, "title"),
       description: str(formData, "description"),
       cover_url: str(formData, "cover_url") || null,
+      language: isLocale(str(formData, "language")) ? str(formData, "language") : "pt",
       published: formData.get("published") === "on",
       ...(slug ? { slug } : {}),
     })

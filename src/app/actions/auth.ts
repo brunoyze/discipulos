@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { getI18n } from "@/lib/i18n";
 
 export type FormState = { error?: string; ok?: string } | undefined;
 
@@ -22,11 +23,12 @@ export async function updateProfile(_: FormState, formData: FormData): Promise<F
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/entrar");
+  const { t } = await getI18n();
   const fullName = String(formData.get("full_name") ?? "").trim();
-  if (fullName.length < 2) return { error: "Informe seu nome." };
+  if (fullName.length < 2) return { error: t.profile.nameRequired };
   const { error } = await supabase.from("profiles").update({ full_name: fullName }).eq("id", auth.user.id);
   if (error) return { error: error.message };
-  return { ok: "Dados salvos." };
+  return { ok: t.profile.saved };
 }
 
 export async function signOut() {

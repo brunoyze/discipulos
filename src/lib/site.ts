@@ -9,7 +9,10 @@ export const site = {
   logoMark: "/logo-marca.png", // logo sem o subtítulo (cabeçalho)
   author: {
     name: "João Petreceli",
-    bio: "Escreva aqui uma breve apresentação do João: trajetória, ministério e o que o aluno vai aprender com ele.",
-    photo: "", // ex.: "/joao.jpg" (coloque o arquivo em /public)
+    bio: "", // a apresentação fica em src/lib/i18n/dict/*.ts (landing.aboutBio), traduzida
+    photo: "", // foto do João e da Tânia hoje — ex.: "/fotos/joao-tania.jpg"
+  },
+  photos: {
+    departure: "", // foto do embarque, há vinte anos — ex.: "/fotos/embarque.jpg"
   },
 };

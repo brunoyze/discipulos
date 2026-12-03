@@ -1,21 +1,31 @@
 @import "tailwindcss";
 
 /* =========================================================
-   IDENTIDADE VISUAL — troque as cores aqui
+   IDENTIDADE VISUAL — Discípulos Fazendo Discípulos
+   Guia completo: docs/identidade-visual.md
    ========================================================= */
 :root {
-  --bg: #ffffff;          /* fundo da página */
-  --surface: #f7f4ff;     /* cartões e painéis (lilás bem claro) */
-  --surface-2: #ede7ff;   /* campos e hovers */
-  --border: #e2d9fb;
-  --fg: #1e1238;          /* texto principal */
-  --muted: #6b5b8e;       /* texto secundário (roxo acinzentado) */
-  --brand: #661fff;       /* roxo do logo */
-  --brand-fg: #ffffff;    /* texto sobre o roxo */
-  --accent: #fe5250;      /* coral do "FAZENDO" */
+  /* Marca (do logo) */
+  --brand: #661fff;        /* Roxo Discípulo — cor principal */
+  --brand-ink: #4b12c8;    /* roxo escuro: hover, texto sobre claro */
+  --brand-soft: #f1ebff;   /* roxo névoa: fundos de destaque */
+  --brand-fg: #ffffff;
+  --accent: #fe5250;       /* Coral Fazendo — a "tarja" */
+  --accent-soft: #ffeceb;
   --accent-fg: #ffffff;
+
+  /* Neutros (lilás quente, nunca cinza frio) */
+  --bg: #ffffff;
+  --surface: #f7f5fb;      /* painéis grandes (estilo cartão) */
+  --surface-2: #efebf7;    /* hovers, trilhas */
+  --border: #e6e0f2;
+  --fg: #1c1430;           /* Tinta — texto principal */
+  --muted: #6e6488;        /* texto secundário */
+
   --success: #12a37a;
   --danger: #e0393a;
+
+  --radius-card: 1.75rem;
 }
 
 @theme inline {
@@ -26,12 +36,18 @@
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-soft: var(--brand-soft);
   --color-brand-fg: var(--brand-fg);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-accent-fg: var(--accent-fg);
   --color-success: var(--success);
   --color-danger: var(--danger);
   --font-sans: var(--font-nunito);
+  --font-display: var(--font-nunito);
+  --font-serif: var(--font-fraunces);
+  --radius-card: var(--radius-card);
 }
 
 body {
@@ -39,38 +55,50 @@ body {
   color: var(--fg);
 }
 
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 cursor-pointer;
-  }
-
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition disabled:opacity-50 cursor-pointer;
+}
 @utility btn-primary {
-    @apply btn bg-brand text-brand-fg hover:brightness-110;
-  }
-
+  @apply btn bg-brand text-brand-fg hover:bg-brand-ink;
+}
+@utility btn-dark {
+  @apply btn bg-fg text-white hover:bg-brand-ink;
+}
+@utility btn-accent {
+  @apply btn bg-accent text-accent-fg hover:brightness-105;
+}
 @utility btn-ghost {
-    @apply btn border border-line text-fg hover:bg-surface-2;
-  }
-
+  @apply btn border border-line bg-bg text-fg hover:bg-surface-2;
+}
 @utility btn-danger {
-    @apply btn border border-danger/40 text-danger hover:bg-danger/10;
-  }
-
+  @apply btn border border-danger/40 text-danger hover:bg-danger/10;
+}
 @utility btn-sm {
-    @apply px-3 py-1.5 text-xs;
-  }
-
+  @apply px-3.5 py-1.5 text-xs;
+}
+@utility btn-lg {
+  @apply px-7 py-3.5 text-base;
+}
 @utility input {
-    @apply w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-fg placeholder:text-muted/70 outline-none focus:border-brand;
-  }
-
+  @apply w-full rounded-2xl border border-line bg-bg px-4 py-2.5 text-sm text-fg placeholder:text-muted/70 outline-none focus:border-brand focus:ring-4 focus:ring-brand/10;
+}
 @utility label {
-    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
-  }
-
+  @apply mb-1.5 block text-xs font-bold uppercase tracking-wider text-muted;
+}
 @utility card {
-    @apply rounded-xl border border-line bg-surface;
-  }
-
+  @apply rounded-[var(--radius-card)] bg-surface;
+}
+@utility card-line {
+  @apply rounded-[var(--radius-card)] border border-line bg-bg;
+}
 @utility container-x {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
-  }
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility display {
+  @apply font-display font-black tracking-tight;
+}

@@ -17,6 +17,7 @@ export type Course = {
   title: string;
   description: string | null;
   cover_url: string | null;
+  language: string | null;
   position: number;
   published: boolean;
   created_at: string;

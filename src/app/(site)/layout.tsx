@@ -1,11 +1,11 @@
-import { Footer, Header } from "@/components/header";
+import { SiteFooter, SiteHeader } from "@/components/site-header";
 
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
-      <Header />
+      <SiteHeader />
       <div className="flex flex-1 flex-col">{children}</div>
-      <Footer />
+      <SiteFooter />
     </>
   );
 }
