@@ -46,7 +46,11 @@ export async function Header() {
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-line py-8 text-center text-xs text-muted">
-      © {new Date().getFullYear()} {site.name}
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p className="mt-2 space-x-4">
+        <Link href="/privacidade" className="hover:text-fg">Política de Privacidade</Link>
+        <Link href="/termos" className="hover:text-fg">Termos de Uso</Link>
+      </p>
     </footer>
   );
 }
