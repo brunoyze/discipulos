@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* =========================================================
+   IDENTIDADE VISUAL — troque as cores aqui
+   ========================================================= */
+:root {
+  --bg: #0c0d10;          /* fundo da página */
+  --surface: #15171c;     /* cartões e painéis */
+  --surface-2: #1d2027;   /* campos e hovers */
+  --border: #2a2e37;
+  --fg: #eceef2;          /* texto principal */
+  --muted: #9097a3;       /* texto secundário */
+  --brand: #f5b301;       /* cor de destaque (botões, links) */
+  --brand-fg: #121212;    /* texto sobre a cor de destaque */
+  --success: #34c38f;
+  --danger: #f06565;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-fg: var(--brand-fg);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 cursor-pointer;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-brand-fg hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-fg hover:bg-surface-2;
+  }
+  .btn-danger {
+    @apply btn border border-danger/40 text-danger hover:bg-danger/10;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-sm text-fg placeholder:text-muted/70 outline-none focus:border-brand;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-surface;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+}
