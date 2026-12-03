@@ -26,11 +26,17 @@ export type Course = {
 
 const byPos = <T extends { position: number }>(a: T, b: T) => a.position - b.position;
 
-function normalize(c: Course): Course {
+/** forStudents: esconde aulas ocultas e as reservadas ainda sem vídeo (até para o admin). */
+function normalize(c: Course, forStudents = true): Course {
   return {
     ...c,
     modules: (c.modules ?? [])
-      .map((m) => ({ ...m, lessons: (m.lessons ?? []).slice().sort(byPos) }))
+      .map((m) => ({
+        ...m,
+        lessons: (m.lessons ?? [])
+          .filter((l) => !forStudents || (l.published && l.youtube_id))
+          .sort(byPos),
+      }))
       .sort(byPos),
   };
 }
@@ -42,7 +48,7 @@ export async function getCourses(): Promise<Course[]> {
     .from("courses")
     .select("*, modules(*, lessons(*))")
     .order("position");
-  return ((data as Course[]) ?? []).map(normalize);
+  return ((data as Course[]) ?? []).map((c) => normalize(c));
 }
 
 export async function getCourseBySlug(slug: string): Promise<Course | null> {
@@ -62,7 +68,7 @@ export async function getCourseById(id: string): Promise<Course | null> {
     .select("*, modules(*, lessons(*))")
     .eq("id", id)
     .maybeSingle();
-  return data ? normalize(data as Course) : null;
+  return data ? normalize(data as Course, false) : null;
 }
 
 export async function getCompletedLessonIds(userId: string): Promise<Set<string>> {

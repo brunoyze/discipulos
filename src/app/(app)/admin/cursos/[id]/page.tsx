@@ -97,9 +97,17 @@ export default async function Page({ params }: PageProps<"/admin/cursos/[id]">) 
                     <summary className="flex cursor-pointer list-none items-center gap-3 p-3">
                       <Arrows table="lessons" id={l.id} first={li === 0} last={li === m.lessons.length - 1} />
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={youtubeThumb(l.youtube_id)} alt="" className="h-10 w-16 rounded object-cover" />
+                      {l.youtube_id ? (
+                        <img src={youtubeThumb(l.youtube_id)} alt="" className="h-10 w-16 rounded object-cover" />
+                      ) : (
+                        <span className="grid h-10 w-16 place-items-center rounded border border-dashed border-line text-[10px] text-muted">sem vídeo</span>
+                      )}
                       <span className="flex-1 text-sm">{l.title}</span>
-                      {!l.published && <span className="text-[10px] uppercase text-muted">oculta</span>}
+                      {!l.youtube_id ? (
+                        <span className="text-[10px] uppercase text-accent">aguardando vídeo</span>
+                      ) : (
+                        !l.published && <span className="text-[10px] uppercase text-muted">oculta</span>
+                      )}
                       <span className="text-xs text-brand">editar</span>
                     </summary>
                     <div className="border-t border-line p-4">
@@ -110,7 +118,8 @@ export default async function Page({ params }: PageProps<"/admin/cursos/[id]">) 
                         </div>
                         <div>
                           <label className="label">Link ou ID do YouTube</label>
-                          <input name="youtube" defaultValue={l.youtube_id} required className="input" />
+                          <input name="youtube" defaultValue={l.youtube_id} required={!!l.youtube_id} placeholder="Cole o link do vídeo" className="input" />
+                          {!l.youtube_id && <input type="hidden" name="was_empty" value="1" />}
                         </div>
                         <div className="sm:col-span-2">
                           <label className="label">Descrição / materiais</label>
@@ -142,7 +151,7 @@ export default async function Page({ params }: PageProps<"/admin/cursos/[id]">) 
                 name="youtube"
                 required
                 rows={2}
-                placeholder={"Cole o link do YouTube (ou vários, um por linha).\nTítulo, capa e ordem entram sozinhos."}
+                placeholder={"Cole o link do YouTube (ou vários, um por linha, na ordem).\nEles preenchem as aulas reservadas — título e capa entram sozinhos."}
                 className="input min-h-0"
               />
               <SubmitButton className="btn-ghost" pendingText="Buscando…">+ Aula</SubmitButton>

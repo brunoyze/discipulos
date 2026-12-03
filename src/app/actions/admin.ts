@@ -99,22 +99,36 @@ function tidyTitle(t: string) {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
+/** Preenche primeiro as aulas reservadas (sem vídeo), na ordem; o que sobrar vira aula nova. */
 async function insertLessons(moduleId: string, videos: ImportedVideo[]) {
   const supabase = await adminClient();
-  const { data: existing } = await supabase.from("lessons").select("youtube_id").eq("module_id", moduleId);
-  const have = new Set((existing ?? []).map((l) => l.youtube_id));
+  const { data: existing } = await supabase
+    .from("lessons")
+    .select("id, youtube_id, position")
+    .eq("module_id", moduleId)
+    .order("position");
+  const rows = existing ?? [];
+  const have = new Set(rows.map((l) => l.youtube_id).filter(Boolean));
   const fresh = videos.filter((v) => !have.has(v.id));
-  if (!fresh.length) return 0;
-  await supabase.from("lessons").insert(
-    fresh.map((v, i) => ({
-      module_id: moduleId,
-      title: tidyTitle(v.title) || `Aula ${have.size + i + 1}`,
-      youtube_id: v.id,
-      description: v.description.trim(),
-      duration: v.duration,
-      position: have.size + i,
-    })),
-  );
+  const slots = rows.filter((l) => !l.youtube_id);
+  const data = (v: ImportedVideo, n: number) => ({
+    title: tidyTitle(v.title) || `Aula ${n}`,
+    youtube_id: v.id,
+    description: v.description.trim(),
+    duration: v.duration,
+    published: true,
+  });
+  let i = 0;
+  for (; i < fresh.length && i < slots.length; i++) {
+    await supabase.from("lessons").update(data(fresh[i], i + 1)).eq("id", slots[i].id);
+  }
+  const rest = fresh.slice(i);
+  if (rest.length) {
+    const start = rows.length ? Math.max(...rows.map((r) => r.position)) + 1 : 0;
+    await supabase
+      .from("lessons")
+      .insert(rest.map((v, k) => ({ module_id: moduleId, position: start + k, ...data(v, start + k + 1) })));
+  }
   return fresh.length;
 }
 
@@ -155,7 +169,8 @@ export async function updateLesson(id: string, formData: FormData) {
       title: str(formData, "title"),
       description: str(formData, "description"),
       duration: str(formData, "duration") || null,
-      published: formData.get("published") === "on",
+      // aula reservada que acabou de ganhar vídeo já entra publicada
+      published: formData.get("published") === "on" || (!!youtubeId && formData.get("was_empty") === "1"),
       ...(youtubeId ? { youtube_id: youtubeId } : {}),
     })
     .eq("id", id);
