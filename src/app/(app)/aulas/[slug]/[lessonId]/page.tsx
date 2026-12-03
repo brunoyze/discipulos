@@ -85,6 +85,16 @@ export default async function Page({ params }: PageProps<"/aulas/[slug]/[lessonI
               <p className="mb-2 px-2 text-xs font-extrabold uppercase tracking-wider text-muted">{m.title}</p>
               <ul className="space-y-1">
                 {m.lessons.map((l) => {
+                  if (!l.youtube_id)
+                    return (
+                      <li key={l.id} aria-disabled className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-muted">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-dashed border-line" />
+                        <span className="flex-1 font-semibold">{l.title}</span>
+                        <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-accent">
+                          {t.lesson.comingSoon}
+                        </span>
+                      </li>
+                    );
                   const active = l.id === lesson.id;
                   const isDone = done.has(l.id);
                   return (

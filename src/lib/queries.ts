@@ -26,7 +26,7 @@ export type Course = {
 
 const byPos = <T extends { position: number }>(a: T, b: T) => a.position - b.position;
 
-/** forStudents: esconde aulas ocultas e as reservadas ainda sem vídeo (até para o admin). */
+/** forStudents: esconde aulas ocultas (as reservadas sem vídeo aparecem como "Em breve"). */
 function normalize(c: Course, forStudents = true): Course {
   return {
     ...c,
@@ -34,7 +34,7 @@ function normalize(c: Course, forStudents = true): Course {
       .map((m) => ({
         ...m,
         lessons: (m.lessons ?? [])
-          .filter((l) => !forStudents || (l.published && l.youtube_id))
+          .filter((l) => !forStudents || l.published)
           .sort(byPos),
       }))
       .sort(byPos),
@@ -77,4 +77,5 @@ export async function getCompletedLessonIds(userId: string): Promise<Set<string>
   return new Set((data ?? []).map((r) => r.lesson_id as string));
 }
 
-export const allLessons = (c: Course) => c.modules.flatMap((m) => m.lessons);
+/** Aulas assistíveis (com vídeo), na ordem. */
+export const allLessons = (c: Course) => c.modules.flatMap((m) => m.lessons).filter((l) => l.youtube_id);

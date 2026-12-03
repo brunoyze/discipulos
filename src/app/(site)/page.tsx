@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getCurrentProfile } from "@/lib/auth";
-import { getCourses } from "@/lib/queries";
+import { allLessons, getCourses } from "@/lib/queries";
 import { getI18n } from "@/lib/i18n";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { site } from "@/lib/site";
@@ -103,7 +103,7 @@ export default async function Home() {
         ) : (
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {sorted.map((c) => {
-              const firstVideo = c.modules.flatMap((m) => m.lessons)[0]?.youtube_id;
+              const firstVideo = allLessons(c)[0]?.youtube_id;
               const cover = c.cover_url ?? (firstVideo ? youtubeThumb(firstVideo) : null);
               return (
                 <Link key={c.id} href={profile ? `/aulas/${c.slug}` : "/cadastro"} className="group">
