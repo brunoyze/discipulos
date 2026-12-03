@@ -67,7 +67,7 @@ export default async function Page() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={hero.cover_url ?? youtubeThumb(heroStats.next.youtube_id)}
+              src={youtubeThumb(heroStats.next.youtube_id)}
               alt=""
               className="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-700 group-hover:scale-105"
             />
