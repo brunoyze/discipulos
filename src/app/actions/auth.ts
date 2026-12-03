@@ -97,3 +97,17 @@ export async function signOut() {
   await supabase.auth.signOut();
   redirect("/");
 }
+
+export async function signInWithGoogle(formData: FormData) {
+  const supabase = await createClient();
+  const next = safeNext(formData.get("next"));
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${await origin()}/auth/confirm?next=${encodeURIComponent(next)}`,
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error || !data.url) redirect("/entrar?erro=google");
+  redirect(data.url);
+}
