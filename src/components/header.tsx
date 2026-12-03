@@ -7,13 +7,11 @@ import { initials } from "@/lib/format";
 export async function Header() {
   const profile = await getCurrentProfile();
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand text-brand-fg text-sm">
-            {initials(site.author.name)}
-          </span>
-          <span className="hidden sm:inline">{site.name}</span>
+        <Link href="/" className="flex items-center" aria-label={site.name}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={site.logoMark} alt={site.name} className="h-11 w-auto" />
         </Link>
         <nav className="flex items-center gap-2 text-sm">
           {profile ? (

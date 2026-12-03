@@ -11,20 +11,32 @@ export default async function Home() {
   return (
     <main>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-line">
+      <section className="relative overflow-hidden border-b border-line bg-surface">
         <div
-          className="pointer-events-none absolute inset-0 opacity-30"
-          style={{ background: "radial-gradient(60% 60% at 70% 0%, var(--brand) 0%, transparent 60%)" }}
+          className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full opacity-20 blur-3xl"
+          style={{ background: "var(--brand)" }}
         />
-        <div className="container-x relative py-24 sm:py-32">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-brand">100% gratuito</p>
-          <h1 className="max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">
-            {site.name}
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted">{site.description}</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href={cta.href} className="btn-primary px-6 py-3 text-base">{cta.label}</Link>
-            <a href="#cursos" className="btn-ghost px-6 py-3 text-base">Ver cursos</a>
+        <div
+          className="pointer-events-none absolute -bottom-48 -left-32 h-[26rem] w-[26rem] rounded-full opacity-10 blur-3xl"
+          style={{ background: "var(--accent)" }}
+        />
+        <div className="container-x relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent-fg">
+              100% gratuito
+            </span>
+            <h1 className="mt-6 text-4xl font-black leading-tight tracking-tight text-brand sm:text-5xl">
+              {site.tagline}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted">{site.description}</p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href={cta.href} className="btn-primary px-6 py-3 text-base shadow-lg shadow-brand/25">{cta.label}</Link>
+              <a href="#cursos" className="btn-ghost bg-bg px-6 py-3 text-base">Ver cursos</a>
+            </div>
+          </div>
+          <div className="card bg-bg p-8 shadow-2xl shadow-brand/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={site.logo} alt={site.name} className="mx-auto w-full max-w-md" />
           </div>
         </div>
       </section>
@@ -80,7 +92,7 @@ export default async function Home() {
             )}
           </div>
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-brand">Quem ensina</p>
+            <p className="text-sm font-bold uppercase tracking-widest text-accent">Quem ensina</p>
             <h2 className="mt-2 text-3xl font-bold">{site.author.name}</h2>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">{site.author.bio}</p>
           </div>
@@ -97,7 +109,7 @@ export default async function Home() {
             ["3", "Tire suas dúvidas", "Pergunte em cada aula e receba respostas."],
           ].map(([n, t, d]) => (
             <div key={n} className="card p-6">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-brand font-bold text-brand-fg">{n}</span>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-accent font-bold text-accent-fg">{n}</span>
               <h3 className="mt-4 font-semibold">{t}</h3>
               <p className="mt-1 text-sm text-muted">{d}</p>
             </div>

@@ -1,4 +1,4 @@
-# Cursos João Petreceli
+# Discípulos Fazendo Discípulos
 
 Plataforma gratuita de cursos: site público, área do aluno (aulas do YouTube, progresso, perguntas) e painel de admin.
 

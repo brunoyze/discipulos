@@ -4,16 +4,18 @@
    IDENTIDADE VISUAL — troque as cores aqui
    ========================================================= */
 :root {
-  --bg: #0c0d10;          /* fundo da página */
-  --surface: #15171c;     /* cartões e painéis */
-  --surface-2: #1d2027;   /* campos e hovers */
-  --border: #2a2e37;
-  --fg: #eceef2;          /* texto principal */
-  --muted: #9097a3;       /* texto secundário */
-  --brand: #f5b301;       /* cor de destaque (botões, links) */
-  --brand-fg: #121212;    /* texto sobre a cor de destaque */
-  --success: #34c38f;
-  --danger: #f06565;
+  --bg: #ffffff;          /* fundo da página */
+  --surface: #f7f4ff;     /* cartões e painéis (lilás bem claro) */
+  --surface-2: #ede7ff;   /* campos e hovers */
+  --border: #e2d9fb;
+  --fg: #1e1238;          /* texto principal */
+  --muted: #6b5b8e;       /* texto secundário (roxo acinzentado) */
+  --brand: #661fff;       /* roxo do logo */
+  --brand-fg: #ffffff;    /* texto sobre o roxo */
+  --accent: #fe5250;      /* coral do "FAZENDO" */
+  --accent-fg: #ffffff;
+  --success: #12a37a;
+  --danger: #e0393a;
 }
 
 @theme inline {
@@ -25,9 +27,11 @@
   --color-muted: var(--muted);
   --color-brand: var(--brand);
   --color-brand-fg: var(--brand-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --color-success: var(--success);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-nunito);
 }
 
 body {
@@ -56,7 +60,7 @@ body {
   }
 
 @utility input {
-    @apply w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-sm text-fg placeholder:text-muted/70 outline-none focus:border-brand;
+    @apply w-full rounded-lg border border-line bg-bg px-3 py-2.5 text-sm text-fg placeholder:text-muted/70 outline-none focus:border-brand;
   }
 
 @utility label {

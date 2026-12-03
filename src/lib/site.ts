@@ -1,13 +1,15 @@
 // Textos e identidade do site — edite aqui.
 export const site = {
-  name: "Cursos João Petreceli",
-  shortName: "Petreceli",
-  tagline: "Aprenda no seu ritmo, de graça.",
+  name: "Discípulos Fazendo Discípulos",
+  shortName: "Discípulos",
+  tagline: "O processo da formação de um discípulo",
   description:
-    "Plataforma gratuita com os cursos do João Petreceli. Cadastre-se, assista às aulas e tire suas dúvidas direto com a gente.",
+    "Cursos gratuitos com João Petreceli sobre o processo da formação de um discípulo. Cadastre-se, assista às aulas no seu ritmo e tire suas dúvidas.",
+  logo: "/logo.png", // logo completo (com subtítulo)
+  logoMark: "/logo-marca.png", // logo sem o subtítulo (cabeçalho)
   author: {
     name: "João Petreceli",
-    bio: "Escreva aqui uma breve apresentação do João: trajetória, especialidade e o que o aluno vai aprender com ele.",
+    bio: "Escreva aqui uma breve apresentação do João: trajetória, ministério e o que o aluno vai aprender com ele.",
     photo: "", // ex.: "/joao.jpg" (coloque o arquivo em /public)
   },
 };
