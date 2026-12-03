@@ -92,6 +92,7 @@ const pt = {
     prev: "Aula anterior",
     next: "Próxima aula",
     noLessons: "Este curso ainda não tem aulas publicadas.",
+    comingSoon: "Em breve",
     courseContent: "Conteúdo do curso",
     questionsTitle: "Dúvidas e comentários",
     askPlaceholder: "Escreva sua dúvida sobre esta aula…",
