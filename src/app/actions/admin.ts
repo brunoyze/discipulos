@@ -119,8 +119,11 @@ async function insertLessons(moduleId: string, videos: ImportedVideo[]) {
     published: true,
   });
   let i = 0;
+  // aula reservada mantém o nome dela ("Aula 3"); título do YouTube costuma ser nome de arquivo
   for (; i < fresh.length && i < slots.length; i++) {
-    await supabase.from("lessons").update(data(fresh[i], i + 1)).eq("id", slots[i].id);
+    const { title: _t, ...rest } = data(fresh[i], i + 1);
+    void _t;
+    await supabase.from("lessons").update(rest).eq("id", slots[i].id);
   }
   const rest = fresh.slice(i);
   if (rest.length) {

@@ -151,7 +151,7 @@ export default async function Page({ params }: PageProps<"/admin/cursos/[id]">) 
                 name="youtube"
                 required
                 rows={2}
-                placeholder={"Cole o link do YouTube (ou vários, um por linha, na ordem).\nEles preenchem as aulas reservadas — título e capa entram sozinhos."}
+                placeholder={"Cole o link do YouTube (ou vários, um por linha, na ordem).\nEles preenchem as aulas reservadas na ordem (o nome “Aula N” é mantido)."}
                 className="input min-h-0"
               />
               <SubmitButton className="btn-ghost" pendingText="Buscando…">+ Aula</SubmitButton>
