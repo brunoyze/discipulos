@@ -18,12 +18,11 @@ begin
       when m.title like 'Caderno 4%' then 10
       when m.title like 'Caderno 5%' then 6
       else 0 end;
-    for i in 1..total loop
-      if not exists (select 1 from public.lessons where module_id = m.id and title = 'Aula ' || i) then
-        select coalesce(max(position) + 1, 0) into n from public.lessons where module_id = m.id;
-        insert into public.lessons (module_id, title, youtube_id, position, published)
-        values (m.id, 'Aula ' || i, '', n, false);
-      end if;
+    -- quantas aulas (fora o Aviso) o caderno já tem
+    select count(*) into n from public.lessons where module_id = m.id and youtube_id <> '_Zm91zO02JU';
+    for i in (n + 1)..total loop
+      insert into public.lessons (module_id, title, youtube_id, position, published)
+      values (m.id, 'Aula ' || i, '', (select coalesce(max(position) + 1, 0) from public.lessons where module_id = m.id), false);
     end loop;
   end loop;
 end $$;
