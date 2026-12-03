@@ -10,7 +10,7 @@ export const site = {
   author: {
     name: "João Petreceli",
     bio: "", // a apresentação fica em src/lib/i18n/dict/*.ts (landing.aboutBio), traduzida
-    photo: "", // foto do João e da Tânia hoje — ex.: "/fotos/joao-tania.jpg"
+    photo: "/fotos/joao-tania.jpg", // foto do João e da Tânia hoje
   },
   photos: {
     departure: "", // foto do embarque, há vinte anos — ex.: "/fotos/embarque.jpg"
