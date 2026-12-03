@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCourseById } from "@/lib/queries";
 import {
-  createLesson, createModule, deleteCourse, deleteLesson, deleteModule,
+  createLesson, createModule, importPlaylist, deleteCourse, deleteLesson, deleteModule,
   move, renameModule, updateCourse, updateLesson,
 } from "@/app/actions/admin";
 import { SubmitButton } from "@/components/submit-button";
@@ -137,13 +137,23 @@ export default async function Page({ params }: PageProps<"/admin/cursos/[id]">) 
               ))}
             </ul>
 
-            <form action={createLesson.bind(null, m.id)} className="mt-4 grid gap-2 rounded-lg border border-dashed border-line p-3 sm:grid-cols-[1fr_1fr_auto]">
-              <input name="title" required placeholder="Título da nova aula" className="input" />
-              <input name="youtube" required placeholder="Link do YouTube" className="input" />
-              <SubmitButton className="btn-ghost" pendingText="…">+ Aula</SubmitButton>
+            <form action={createLesson.bind(null, m.id)} className="mt-4 grid gap-2 rounded-lg border border-dashed border-line p-3 sm:grid-cols-[1fr_auto] sm:items-start">
+              <textarea
+                name="youtube"
+                required
+                rows={2}
+                placeholder={"Cole o link do YouTube (ou vários, um por linha).\nTítulo, capa e ordem entram sozinhos."}
+                className="input min-h-0"
+              />
+              <SubmitButton className="btn-ghost" pendingText="Buscando…">+ Aula</SubmitButton>
             </form>
           </div>
         ))}
+
+        <form action={importPlaylist.bind(null, course.id)} className="card flex flex-col gap-3 p-5 sm:flex-row">
+          <input name="playlist" required placeholder="Link da playlist do YouTube → vira um módulo com todas as aulas" className="input" />
+          <SubmitButton className="btn-accent whitespace-nowrap" pendingText="Importando…">Importar playlist</SubmitButton>
+        </form>
 
         <form action={createModule.bind(null, course.id)} className="card flex gap-3 p-5">
           <input name="title" required placeholder="Nome do novo módulo (ex.: Módulo 1 — Introdução)" className="input" />

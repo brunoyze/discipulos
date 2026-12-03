@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { extractYoutubeId } from "@/lib/youtube";
 import { slugify } from "@/lib/format";
 import { isLocale } from "@/lib/i18n/config";
+import { extractPlaylistId, fetchPlaylist, fetchVideosFromLinks, type ImportedVideo } from "@/lib/youtube-import";
 
 async function adminClient() {
   await requireAdmin();
@@ -90,23 +91,58 @@ export async function deleteModule(id: string) {
 }
 
 // ---------- Aulas ----------
-export async function createLesson(moduleId: string, formData: FormData) {
+/** "AVISO" → "Aviso"; tira "| Canal" e espaços extras. */
+function tidyTitle(t: string) {
+  let s = t.replace(/\s+/g, " ").trim();
+  const letters = s.replace(/[^\p{L}]/gu, "");
+  if (letters && letters === letters.toUpperCase()) s = s.toLowerCase();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+async function insertLessons(moduleId: string, videos: ImportedVideo[]) {
   const supabase = await adminClient();
-  const youtubeId = extractYoutubeId(str(formData, "youtube"));
-  const title = str(formData, "title");
-  if (!youtubeId || !title) return;
-  const { count } = await supabase
-    .from("lessons")
-    .select("*", { count: "exact", head: true })
-    .eq("module_id", moduleId);
-  await supabase.from("lessons").insert({
-    module_id: moduleId,
-    title,
-    youtube_id: youtubeId,
-    description: str(formData, "description"),
-    duration: str(formData, "duration") || null,
-    position: count ?? 0,
-  });
+  const { data: existing } = await supabase.from("lessons").select("youtube_id").eq("module_id", moduleId);
+  const have = new Set((existing ?? []).map((l) => l.youtube_id));
+  const fresh = videos.filter((v) => !have.has(v.id));
+  if (!fresh.length) return 0;
+  await supabase.from("lessons").insert(
+    fresh.map((v, i) => ({
+      module_id: moduleId,
+      title: tidyTitle(v.title) || `Aula ${have.size + i + 1}`,
+      youtube_id: v.id,
+      description: v.description.trim(),
+      duration: v.duration,
+      position: have.size + i,
+    })),
+  );
+  return fresh.length;
+}
+
+/** Cola um ou vários links (um por linha): título, capa e ordem vêm sozinhos. */
+export async function createLesson(moduleId: string, formData: FormData) {
+  await requireAdmin();
+  const videos = await fetchVideosFromLinks(str(formData, "youtube"));
+  if (!videos.length) return;
+  await insertLessons(moduleId, videos);
+  refresh();
+}
+
+/** Playlist inteira → um módulo novo com todas as aulas. */
+export async function importPlaylist(courseId: string, formData: FormData) {
+  const supabase = await adminClient();
+  const id = extractPlaylistId(str(formData, "playlist"));
+  if (!id) return;
+  const pl = await fetchPlaylist(id);
+  if (!pl.videos.length) return;
+  const { count } = await supabase.from("modules").select("*", { count: "exact", head: true }).eq("course_id", courseId);
+  const { data: mod } = await supabase
+    .from("modules")
+    .insert({ course_id: courseId, title: tidyTitle(pl.title), position: count ?? 0 })
+    .select("id")
+    .single();
+  if (!mod) return;
+  // o feed RSS vem do mais novo para o mais antigo
+  await insertLessons(mod.id, pl.source === "rss" ? [...pl.videos].reverse() : pl.videos);
   refresh();
 }
 
