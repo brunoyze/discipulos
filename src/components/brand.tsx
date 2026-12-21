@@ -3,12 +3,11 @@
  * Use sempre estes componentes — veja docs/identidade-visual.md.
  */
 
-/** A tarja coral do "FAZENDO": palavra-ação em caixa alta, letras espaçadas. */
+/** Palavra de ação em bordô entre os traços da marca. */
 export function Tarja({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <span
-      className={`inline-block bg-accent px-[0.6em] py-[0.15em] text-[0.8em] font-bold uppercase leading-none tracking-[0.35em] text-accent-fg ${className}`}
-      style={{ paddingInlineEnd: "0.25em" }}
+      className={`inline-flex items-center gap-[0.6em] text-[0.8em] font-bold uppercase leading-none tracking-[0.3em] text-accent before:h-px before:w-[1.4em] before:bg-current after:h-px after:w-[1.4em] after:bg-current ${className}`}
     >
       {children}
     </span>
@@ -34,11 +33,15 @@ export function Reflexo({ children, className = "" }: { children: string; classN
   );
 }
 
-/** Sobretítulo de seção: coral, caixa alta, com o traço da tarja. */
-export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+/** Sobretítulo de seção com o traço da marca. */
+export function Eyebrow({ children, className = "", onDark = false }: {
+  children: React.ReactNode;
+  className?: string;
+  onDark?: boolean;
+}) {
   return (
-    <p className={`flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.3em] text-accent ${className}`}>
-      <span className="inline-block h-[3px] w-6 rounded-full bg-accent" />
+    <p className={`flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.3em] ${onDark ? "text-accent-soft" : "text-accent"} ${className}`}>
+      <span className="inline-block h-[3px] w-6 rounded-full bg-current" />
       {children}
     </p>
   );

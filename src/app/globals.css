@@ -6,21 +6,20 @@
    ========================================================= */
 :root {
   /* Marca (do logo) */
-  --brand: #661fff;        /* Roxo Discípulo — cor principal */
-  --brand-ink: #4b12c8;    /* roxo escuro: hover, texto sobre claro */
-  --brand-soft: #f1ebff;   /* roxo névoa: fundos de destaque */
-  --brand-fg: #ffffff;
-  --accent: #fe5250;       /* Coral Fazendo — a "tarja" */
-  --accent-soft: #ffeceb;
-  --accent-fg: #ffffff;
+  --brand: #14263e;        /* Azul profundo */
+  --brand-ink: #243c59;    /* Azul para interação */
+  --brand-soft: #e6ebf1;   /* Azul claro para fundos de destaque */
+  --brand-fg: #f6f3ed;
+  --accent: #733b45;       /* Bordô */
+  --accent-soft: #f2e5e7;
+  --accent-fg: #f6f3ed;
 
-  /* Neutros (lilás quente, nunca cinza frio) */
-  --bg: #ffffff;
-  --surface: #f7f5fb;      /* painéis grandes (estilo cartão) */
-  --surface-2: #efebf7;    /* hovers, trilhas */
-  --border: #e6e0f2;
-  --fg: #1c1430;           /* Tinta — texto principal */
-  --muted: #6e6488;        /* texto secundário */
+  --bg: #f6f3ed;           /* Off-white */
+  --surface: #fffcf7;
+  --surface-2: #ede7de;
+  --border: #d9d1c5;
+  --fg: var(--brand);
+  --muted: #535b66;
 
   --success: #12a37a;
   --danger: #e0393a;

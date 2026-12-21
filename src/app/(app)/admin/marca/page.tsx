@@ -1,20 +1,22 @@
+import Image from "next/image";
 import { Eyebrow, Monograma, Multiplica, Reflexo, Serif, Tarja } from "@/components/brand";
 import { Flag } from "@/components/flag";
 import { ProgressBar } from "@/components/progress-bar";
 import { IconArrow, IconPlay } from "@/components/icons";
 import { locales, localeMeta } from "@/lib/i18n/config";
+import { site } from "@/lib/site";
 
 export const metadata = { title: "Identidade visual" };
 
 const colors = [
-  ["Roxo Discípulo", "--brand", "#661FFF", "bg-brand text-white"],
-  ["Roxo Profundo", "--brand-ink", "#4B12C8", "bg-brand-ink text-white"],
-  ["Roxo Névoa", "--brand-soft", "#F1EBFF", "bg-brand-soft text-brand-ink"],
-  ["Coral Fazendo", "--accent", "#FE5250", "bg-accent text-white"],
-  ["Coral Névoa", "--accent-soft", "#FFECEB", "bg-accent-soft text-accent"],
-  ["Tinta", "--fg", "#1C1430", "bg-fg text-white"],
-  ["Lilás Cinza", "--muted", "#6E6488", "bg-muted text-white"],
-  ["Superfície", "--surface", "#F7F5FB", "bg-surface text-fg ring-1 ring-line"],
+  ["Azul profundo", "--brand", "#14263E", "bg-brand text-brand-fg"],
+  ["Bordô", "--accent", "#733B45", "bg-accent text-accent-fg"],
+  ["Off-white", "--bg", "#F6F3ED", "bg-bg text-fg ring-1 ring-line"],
+  ["Azul para interação", "--brand-ink", "#243C59", "bg-brand-ink text-brand-fg"],
+  ["Azul claro", "--brand-soft", "#E6EBF1", "bg-brand-soft text-brand-ink"],
+  ["Bordô claro", "--accent-soft", "#F2E5E7", "bg-accent-soft text-accent"],
+  ["Texto secundário", "--muted", "#535B66", "bg-muted text-brand-fg"],
+  ["Superfície", "--surface", "#FFFCF7", "bg-surface text-fg ring-1 ring-line"],
 ];
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
@@ -40,11 +42,14 @@ export default function Page() {
       <Block title="Conceito">
         <div className="grid items-center gap-8 md:grid-cols-[1fr_auto]">
           <div>
-            <p className="display text-5xl leading-[0.95] text-brand">
-              <Reflexo>Discípulos</Reflexo>
-              <span className="mt-2 block"><Tarja className="align-middle text-[0.4em]">fazendo</Tarja></span>
-              <span className="block">discípulos</span>
-            </p>
+            <Image
+              src={site.logo}
+              alt={`${site.name}. ${site.tagline}.`}
+              width={928}
+              height={414}
+              className="h-auto w-full max-w-lg"
+              unoptimized
+            />
             <p className="mt-6 text-2xl"><Serif>Um discípulo reflete outro.</Serif></p>
           </div>
           <Multiplica className="w-64 text-brand" />
@@ -61,7 +66,6 @@ export default function Page() {
             </div>
           ))}
         </div>
-        <p className="mt-4 text-sm text-muted">Proporção: ~70% branco/superfícies · 20% roxo · 10% coral.</p>
       </Block>
 
       <Block title="Tipografia">

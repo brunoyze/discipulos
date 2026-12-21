@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getCurrentProfile } from "@/lib/auth";
 import { allLessons, getCourses } from "@/lib/queries";
@@ -17,20 +18,33 @@ export default async function Home() {
 
   return (
     <main>
-      {/* ---------- HERO: o logo vira tipografia viva ---------- */}
+      {/* ---------- HERO ---------- */}
       <section className="relative overflow-hidden">
         <div className="container-x grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-28">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-brand-ink">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" /> {L.free}
             </span>
-            <h1 className="display mt-8 text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] text-brand">
-              <Reflexo>{L.heroBefore}</Reflexo>
-              <span className="mt-[0.18em] block">
-                <Tarja className="text-[0.42em] align-middle">{L.heroMiddle}</Tarja>
-              </span>
-              <span className="mt-[0.12em] block">{L.heroAfter}</span>
-            </h1>
+            {locale === "pt" ? (
+              <h1 className="mt-8">
+                <Image
+                  src={site.logoMark}
+                  alt={site.name}
+                  width={928}
+                  height={360}
+                  className="h-auto w-full max-w-xl"
+                  unoptimized
+                />
+              </h1>
+            ) : (
+              <h1 className="display mt-8 text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] text-brand">
+                <Reflexo>{L.heroBefore}</Reflexo>
+                <span className="mt-[0.18em] block">
+                  <Tarja className="text-[0.42em] align-middle">{L.heroMiddle}</Tarja>
+                </span>
+                <span className="mt-[0.12em] block">{L.heroAfter}</span>
+              </h1>
+            )}
             <p className="mt-8 max-w-xl text-2xl leading-snug text-fg sm:text-3xl">
               <Serif>{L.heroLead}</Serif>
             </p>
@@ -70,8 +84,8 @@ export default async function Home() {
       {/* ---------- MANIFESTO ---------- */}
       <section className="container-x">
         <div className="relative overflow-hidden rounded-[2.25rem] bg-fg px-6 py-16 text-white sm:px-14 sm:py-20">
-          <Multiplica className="pointer-events-none absolute -end-10 top-8 w-[26rem] text-brand opacity-50" />
-          <Eyebrow className="relative">{L.manifestoEyebrow}</Eyebrow>
+          <Multiplica className="pointer-events-none absolute -end-10 top-8 w-[26rem] text-brand-fg/20" />
+          <Eyebrow className="relative" onDark>{L.manifestoEyebrow}</Eyebrow>
           <h2 className="display relative mt-5 max-w-2xl text-4xl leading-tight sm:text-5xl">
             {L.manifestoTitle}
           </h2>
