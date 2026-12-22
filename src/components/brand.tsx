@@ -56,19 +56,23 @@ export function Serif({ children, className = "" }: { children: React.ReactNode;
  * A árvore da multiplicação: 1 → 2 → 4 → 8.
  * Símbolo gráfico da marca para fundos e ilustrações.
  */
-export function Multiplica({ className = "", strong = false }: { className?: string; strong?: boolean }) {
+export function Multiplica({
+  className = "",
+  strong = false,
+  animated = false,
+}: { className?: string; strong?: boolean; animated?: boolean }) {
   const levels = [1, 2, 4, 8];
   const w = 320;
   const h = 260;
   const pts = levels.map((n, li) =>
     Array.from({ length: n }, (_, i) => ({ x: ((i + 0.5) * w) / n, y: 30 + li * 66, li })),
   );
-  const lines: { x1: number; y1: number; x2: number; y2: number }[] = [];
+  const lines: { x1: number; y1: number; x2: number; y2: number; level: number }[] = [];
   pts.forEach((row, li) => {
     if (li === 0) return;
     row.forEach((p, i) => {
       const parent = pts[li - 1][Math.floor(i / 2)];
-      lines.push({ x1: parent.x, y1: parent.y, x2: p.x, y2: p.y });
+      lines.push({ x1: parent.x, y1: parent.y, x2: p.x, y2: p.y, level: li });
     });
   });
   return (
@@ -81,6 +85,9 @@ export function Multiplica({ className = "", strong = false }: { className?: str
           strokeOpacity={strong ? 0.5 : 0.25}
           strokeWidth={2.5}
           strokeLinecap="round"
+          pathLength={animated ? 1 : undefined}
+          className={animated ? "multiplication-branch" : undefined}
+          style={animated ? { animationDelay: `${l.level * 240}ms` } : undefined}
         />
       ))}
       {pts.flat().map((p, i) => (
@@ -89,8 +96,10 @@ export function Multiplica({ className = "", strong = false }: { className?: str
           cx={p.x}
           cy={p.y}
           r={p.li === 0 ? 14 : 11 - p.li * 1.5}
-          fill={p.li === 0 ? "var(--accent)" : "currentColor"}
+          fill={p.li === 0 ? (animated ? "var(--accent-soft)" : "var(--accent)") : "currentColor"}
           fillOpacity={p.li === 0 ? 1 : strong ? 0.9 : 0.55}
+          className={animated ? "multiplication-node" : undefined}
+          style={animated ? { animationDelay: `${p.li * 240 + 180}ms` } : undefined}
         />
       ))}
     </svg>

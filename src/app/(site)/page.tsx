@@ -22,11 +22,8 @@ export default async function Home() {
       <section className="relative overflow-hidden">
         <div className="container-x grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:pb-28">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-brand-soft px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.2em] text-brand-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" /> {L.free}
-            </span>
             {locale === "pt" ? (
-              <h1 className="mt-8">
+              <h1 className="home-wordmark">
                 <Image
                   src={site.logoMark}
                   alt={site.name}
@@ -37,7 +34,7 @@ export default async function Home() {
                 />
               </h1>
             ) : (
-              <h1 className="display mt-8 text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] text-brand">
+              <h1 className="home-wordmark display text-[clamp(2.75rem,7vw,5.5rem)] leading-[0.95] text-brand">
                 <Reflexo>{L.heroBefore}</Reflexo>
                 <span className="mt-[0.18em] block">
                   <Tarja className="text-[0.42em] align-middle">{L.heroMiddle}</Tarja>
@@ -58,15 +55,14 @@ export default async function Home() {
           </div>
 
           <div className="relative">
-            <div className="card relative overflow-hidden bg-brand p-8 text-white sm:p-10">
-              <div className="pointer-events-none absolute -end-24 -top-24 h-72 w-72 rounded-full bg-white/10" />
-              <div className="pointer-events-none absolute -bottom-20 -start-16 h-56 w-56 rounded-full bg-accent/30 blur-2xl" />
-              <Multiplica className="relative mx-auto w-full max-w-sm text-white" strong />
-              <div className="relative mt-6 flex items-end justify-between gap-4">
+            <div className="home-multiplication relative isolate overflow-hidden rounded-[var(--radius-card)] p-7 text-brand-fg shadow-xl shadow-brand/15 sm:p-10">
+              <div aria-hidden className="pointer-events-none absolute inset-3 -z-10 rounded-[calc(var(--radius-card)-0.75rem)] border border-brand-fg/20" />
+              <Multiplica className="mx-auto w-full max-w-xs" strong animated />
+              <div className="mt-7 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-brand-fg/20 pt-5">
                 <p className="max-w-[16rem] text-xl leading-snug">
                   <Serif>{L.manifestoTitle}</Serif>
                 </p>
-                <span dir="ltr" className="display text-5xl text-white/90">1→8</span>
+                <span dir="ltr" className="display whitespace-nowrap text-sm tracking-widest text-brand-fg/80">1 → 2 → 4 → 8</span>
               </div>
             </div>
             <div className="absolute -bottom-5 start-6 flex items-center gap-3 rounded-full bg-bg py-2 pe-4 ps-2 shadow-xl shadow-brand/15">
@@ -121,7 +117,7 @@ export default async function Home() {
               const cover = c.cover_url ?? (firstVideo ? youtubeThumb(firstVideo) : null);
               return (
                 <Link key={c.id} href={profile ? `/aulas/${c.slug}` : "/cadastro"} className="group">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-brand">
+                  <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-brand">
                     {cover ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={cover} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />

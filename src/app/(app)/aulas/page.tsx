@@ -204,7 +204,7 @@ function CourseGrid({
         const cover = c.cover_url ?? (s.next ? youtubeThumb(s.next.youtube_id) : null);
         return (
           <Link key={c.id} href={s.next ? `/aulas/${c.slug}/${s.next.id}` : `/aulas/${c.slug}`} className="group">
-            <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] bg-brand">
+            <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-brand">
               {cover ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={cover} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
