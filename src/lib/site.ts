@@ -4,7 +4,7 @@ export const site = {
   shortName: "Discípulos",
   tagline: "O processo da formação de um discípulo",
   description:
-    "Cursos gratuitos com João Petreceli sobre o processo da formação de um discípulo. Cadastre-se, assista às aulas no seu ritmo e tire suas dúvidas.",
+    "Cursos com João Petreceli sobre o processo da formação de um discípulo. Cadastre-se, assista às aulas no seu ritmo e tire suas dúvidas.",
   logo: "/logo.png", // logo completo (com subtítulo)
   logoMark: "/logo-marca.png", // logo sem o subtítulo (cabeçalho)
   author: {
